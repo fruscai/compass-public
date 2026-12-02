@@ -1,0 +1,17 @@
+node_modules/
+build/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Private working data and operational evidence
+/DISPATCHES.jsonl
+/evidence/baseline-checks.txt
+/evidence/deployment.json
+/evidence/journal-after-reload.jpg
+/evidence/recovery-checks.txt
+/.release-local/
