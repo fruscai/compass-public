@@ -1,5 +1,7 @@
 # Compass
 
+[Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [Source history](https://github.com/fruscai/compass-public/commits/main/)
+
 Private daily check-ins, values, guided exercises, weekly habits and a separate journal with page photos.
 
 ## Current state
@@ -45,12 +47,16 @@ Private operational records, generated captures and deployment output are not in
 
 Test the baseline in daily use before adding integrations. Complete the reminder page and its independent review in a later bounded task. Cross-device synchronization is proposed and unbuilt. A shortcut to the existing community in another app requires a verified supported link; no account or community integration is implemented.
 
-## Contributing
+## Checking a saved journal entry
 
-Run the same checks as the repository workflow. The app is served from the tracked `compass/dist` directory. Use a disposable browser profile to test reloads and describe which entries persisted. Never attach journal photos or storage exports.
+[The browser app](compass/dist/app.js) opens IndexedDB and manages the vault. [The baseline checks](compass/verify.cjs) and [recovery checks](compass/verify-recovery.cjs) cover different paths. The files in [dist](compass/dist) are the served application.
 
-From the repository root, run the following check in a POSIX shell.
+Run the two verification scripts from the `compass` directory with Node.js 22 or later. For a manual check, use the local server in the setup instructions and create an empty test vault. Enter one fictional journal item, reload, unlock and compare it with the original.
 
-```sh
-cd compass && node --check dist/app.js && node verify.cjs && node verify-recovery.cjs
-```
+**Troubleshooting.** If an existing vault appears absent, confirm the original browser profile and origin before creating a replacement. A rejected save and a successful reload are separate checks. Repeat the recovery script if a save changes what appears after reload.
+
+## Source status
+
+**December 26, 2026.** The baseline and recovery scripts passed against the served source. A phone trial with actual browser storage remains separate.
+
+No GitHub release was published as of this check. See [release notes](RELEASE_NOTES.md) for the project history.
