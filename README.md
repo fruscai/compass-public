@@ -44,3 +44,13 @@ Private operational records, generated captures and deployment output are not in
 ## Next work
 
 Test the baseline in daily use before adding integrations. Complete the reminder page and its independent review in a later bounded task. Cross-device synchronization is proposed and unbuilt. A shortcut to the existing community in another app requires a verified supported link; no account or community integration is implemented.
+
+## Contributing
+
+Run the same checks as the repository workflow. The app is served from the tracked `compass/dist` directory. Use a disposable browser profile to test reloads and describe which entries persisted. Never attach journal photos or storage exports.
+
+From the repository root, run the following check in a POSIX shell.
+
+```sh
+cd compass && node --check dist/app.js && node verify.cjs && node verify-recovery.cjs
+```
